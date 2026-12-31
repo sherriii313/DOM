@@ -38,3 +38,135 @@ function closeWindow() {
 
 </body>
 </html>
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Practical</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .para {
+            padding: 10px;
+            background: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Hello Students!</h1>
+
+    <h2>My Paragraphs</h2>
+
+    <p class="para">HTML Paragraph</p>
+    <p class="para">CSS Paragraph</p>
+    <p class="para">JavaScript Paragraph</p>
+
+    <hr>
+
+    <h2>DOM Targeting Methods</h2>
+
+    <button onclick="targetID()">Target ID</button>
+
+    <button onclick="targetClass()">Target Class</button>
+
+    <button onclick="targetTag()">Target Tag</button>
+
+    <button onclick="targetQuery()">Query Selector</button>
+
+    <button onclick="targetAll()">Query Selector All</button>
+
+
+    <script>
+
+        // Target by ID
+
+        function targetID() {
+
+            let result = document.getElementById("heading");
+
+            result.innerHTML = "ID Targeted Successfully!";
+
+            result.style.color = "red";
+
+        }
+
+
+        // Target by Class
+
+        function targetClass() {
+
+            let result = document.getElementsByClassName("para");
+
+            result[0].innerHTML = "HTML Changed!";
+
+            result[1].innerHTML = "CSS Changed!";
+
+            result[2].innerHTML = "JavaScript Changed!";
+
+        }
+
+
+        // Target by Tag
+
+        function targetTag() {
+
+            let result = document.getElementsByTagName("p");
+
+            for (let i = 0; i < result.length; i++) {
+
+                result[i].style.color = "blue";
+
+                result[i].style.fontSize = "22px";
+
+            }
+
+        }
+
+
+        // Query Selector
+
+        function targetQuery() {
+
+            let result = document.querySelector(".para");
+
+            result.style.backgroundColor = "yellow";
+
+            result.innerHTML = "First Paragraph Selected!";
+
+        }
+
+
+        // Query Selector All
+
+        function targetAll() {
+
+            let result = document.querySelectorAll(".para");
+
+            result.forEach(function(element) {
+
+                element.style.backgroundColor = "lightgreen";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+
